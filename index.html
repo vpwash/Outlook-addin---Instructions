@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instruction Generator</title>
+    <!-- Office JavaScript API -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1.1/hosted/office.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Instruction Generator</h1>
+        <p>Fill out the details below to generate instructions.</p>
+      </header>
+
+      <main>
+        <!-- Form Section -->
+        <section class="card" id="formSection">
+          <div class="input-group">
+            <label for="inputName">Patient Name</label>
+            <input type="text" id="inputName" placeholder="e.g. John Doe" />
+          </div>
+          <div class="input-group">
+            <label for="inputEmail">Email Address</label>
+            <input type="email" id="inputEmail" placeholder="e.g. john@example.com" />
+          </div>
+          <div class="input-group">
+            <label for="inputDate">Procedure Date</label>
+            <input type="date" id="inputDate" />
+          </div>
+          <div class="input-group">
+            <label for="inputTime">Procedure Time</label>
+            <select id="inputTime">
+              <option value="7am">7am</option>
+              <option value="8am">8am</option>
+              <option value="9am">9am</option>
+              <option value="10am">10am</option>
+              <option value="11am">11am</option>
+              <option value="12pm">12pm</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="inputProcedure">Procedure</label>
+            <select id="inputProcedure">
+              <option value="Colonoscopy">Colonoscopy</option>
+              <option value="Upper Endoscopy">Upper Endoscopy</option>
+              <option value="Colonoscopy &amp; Upper Endoscopy">Colonoscopy &amp; Upper Endoscopy</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="inputPrep">Prep Type</label>
+            <select id="inputPrep">
+              <option value="Suprep">Suprep</option>
+              <option value="Sutab">Sutab</option>
+              <option value="Movieprep">Movieprep</option>
+            </select>
+          </div>
+
+          <button id="generateBtn" class="primary-btn">Generate & Attach</button>
+        </section>
+
+        <!-- Templates Section -->
+        <section class="card templates-card">
+          <div class="accordion-header" id="templateToggle">
+            <h2>Templates Settings</h2>
+            <span class="chevron" id="templateChevron">▼</span>
+          </div>
+          <div class="accordion-content" id="templateContent" style="display: none;">
+            <p class="help-text">Use variables: <code>{{name}}</code>, <code>{{email}}</code>, <code>{{date}}</code>, <code>{{time}}</code>, <code>{{procedure}}</code>, <code>{{prep}}</code></p>
+            
+            <div class="input-group">
+              <label for="emailTemplate">Email Body Template (HTML)</label>
+              <textarea id="emailTemplate" rows="5">
+<p>Dear {{name}},</p>
+<p>Please find attached the instructions for your upcoming {{procedure}} on {{date}}.</p>
+<p>Your procedure time is {{time}}.</p>
+<p>Best regards,<br>Clinic Team</p>
+              </textarea>
+            </div>
+
+            <div class="input-group">
+              <label for="pdfTemplate">PDF Instructions Template (Text)</label>
+              <textarea id="pdfTemplate" rows="7">
+PATIENT INSTRUCTIONS
+--------------------
+Name: {{name}}
+Procedure: {{procedure}}
+Date: {{date}}
+Prep Type: {{prep}}
+Procedure Time: {{time}}
+
+Please follow the {{prep}} instructions carefully before your {{procedure}}.
+If you have any questions, please contact us.
+              </textarea>
+            </div>
+            
+            <button id="saveTemplatesBtn" class="secondary-btn">Save Templates</button>
+          </div>
+        </section>
+
+        <div id="statusMessage" class="status-message"></div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
